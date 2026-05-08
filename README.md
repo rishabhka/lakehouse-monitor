@@ -227,6 +227,4 @@ Enables CI/CD pipeline gating. If the health monitor runs as the first task in a
 
 ## Author
 
-**Rishabh Khanna**  
-Senior Data Engineer — Dell Technologies, Bangalore  
-4.5 years building large-scale telemetry pipelines (50M+ events/day) on Apache Spark, Iceberg, Kafka, and Kubernetes.
+**Rishabh Khanna**

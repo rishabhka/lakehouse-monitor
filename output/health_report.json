@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-05-08T20:03:05.486616",
+  "summary": {
+    "total_tables": 5,
+    "passed": 2,
+    "warned": 1,
+    "failed": 2,
+    "overall": "FAIL"
+  },
+  "tables": [
+    {
+      "table_name": "healthy_table",
+      "table_path": "/Users/rishabhkhanna/Downloads/lakehouse-monitor/data/healthy_table",
+      "checked_at": "2026-05-08 20:03:04",
+      "overall": "PASS",
+      "pass_count": 6,
+      "warn_count": 0,
+      "fail_count": 0,
+      "checks": [
+        {
+          "check_name": "Small Files Check",
+          "status": "PASS",
+          "metric_value": 16,
+          "threshold": 100,
+          "message": "16 parquet files found (avg 0.05 MB each)",
+          "recommendation": "",
+          "details": {
+            "file_count": 16,
+            "total_size_mb": 0.8,
+            "avg_file_size_mb": 0.05
+          }
+        },
+        {
+          "check_name": "Null Rate Check",
+          "status": "PASS",
+          "metric_value": 0.0,
+          "threshold": 0.3,
+          "message": "No nulls found",
+          "recommendation": "",
+          "details": {
+            "null_rates": {},
+            "total_rows": 50000
+          }
+        },
+        {
+          "check_name": "Freshness Check",
+          "status": "PASS",
+          "metric_value": 0.01,
+          "threshold": 48,
+          "message": "Last updated 0.0 hours ago (2026-05-08 20:02:25)",
+          "recommendation": "",
+          "details": {
+            "last_modified": "2026-05-08T20:02:25.282684",
+            "hours_since_update": 0.01
+          }
+        },
+        {
+          "check_name": "Row Count Check",
+          "status": "PASS",
+          "metric_value": 50000,
+          "threshold": 1000,
+          "message": "50,000 rows found (min: 1,000)",
+          "recommendation": "",
+          "details": {
+            "row_count": 50000
+          }
+        },
+        {
+          "check_name": "Partition Skew Check",
+          "status": "PASS",
+          "metric_value": 1.0,
+          "threshold": 10.0,
+          "message": "Skew ratio: 1.0x (largest: 'region=AMER' at 205.9 KB, avg: 205.6 KB)",
+          "recommendation": "",
+          "details": {
+            "partition_sizes": {
+              "region=EMEA": "205.4 KB",
+              "region=APAC": "205.6 KB",
+              "region=AMER": "205.9 KB",
+              "region=LATAM": "205.4 KB"
+            },
+            "skew_ratio": 1.0,
+            "largest_partition": "region=AMER"
+          }
+        },
+        {
+          "check_name": "Schema Drift Check",
+          "status": "PASS",
+          "metric_value": 0,
+          "threshold": 0,
+          "message": "Schema baselined: ['created_at', 'event_type', 'id', 'region', 'revenue', 'user_id']",
+          "recommendation": "Set expected_columns to enable drift detection",
+          "details": {
+            "current_columns": [
+              "created_at",
+              "event_type",
+              "id",
+              "region",
+              "revenue",
+              "user_id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "nulls_table",
+      "table_path": "/Users/rishabhkhanna/Downloads/lakehouse-monitor/data/nulls_table",
+      "checked_at": "2026-05-08 20:03:04",
+      "overall": "FAIL",
+      "pass_count": 5,
+      "warn_count": 0,
+      "fail_count": 1,
+      "checks": [
+        {
+          "check_name": "Small Files Check",
+          "status": "PASS",
+          "metric_value": 3,
+          "threshold": 100,
+          "message": "3 parquet files found (avg 0.17 MB each)",
+          "recommendation": "",
+          "details": {
+            "file_count": 3,
+            "total_size_mb": 0.5,
+            "avg_file_size_mb": 0.17
+          }
+        },
+        {
+          "check_name": "Null Rate Check",
+          "status": "FAIL",
+          "metric_value": 0.4458,
+          "threshold": 0.3,
+          "message": "Worst null rate: 44.6% in column 'customer_id'",
+          "recommendation": "Column 'customer_id' has 44.6% nulls \u2014 exceeds 30% threshold. Investigate upstream producer or apply NOT NULL constraint.",
+          "details": {
+            "null_rates": {
+              "customer_id": "44.6%",
+              "amount": "30.0%",
+              "status": "5.1%"
+            },
+            "total_rows": 30000
+          }
+        },
+        {
+          "check_name": "Freshness Check",
+          "status": "PASS",
+          "metric_value": 0.01,
+          "threshold": 48,
+          "message": "Last updated 0.0 hours ago (2026-05-08 20:02:30)",
+          "recommendation": "",
+          "details": {
+            "last_modified": "2026-05-08T20:02:30.378993",
+            "hours_since_update": 0.01
+          }
+        },
+        {
+          "check_name": "Row Count Check",
+          "status": "PASS",
+          "metric_value": 30000,
+          "threshold": 1000,
+          "message": "30,000 rows found (min: 1,000)",
+          "recommendation": "",
+          "details": {
+            "row_count": 30000
+          }
+        },
+        {
+          "check_name": "Partition Skew Check",
+          "status": "PASS",
+          "metric_value": 1.0,
+          "threshold": 10.0,
+          "message": "Table is not partitioned or has single partition",
+          "recommendation": "",
+          "details": {}
+        },
+        {
+          "check_name": "Schema Drift Check",
+          "status": "PASS",
+          "metric_value": 0,
+          "threshold": 0,
+          "message": "Schema baselined: ['amount', 'created_at', 'customer_id', 'id', 'order_id', 'status']",
+          "recommendation": "Set expected_columns to enable drift detection",
+          "details": {
+            "current_columns": [
+              "amount",
+              "created_at",
+              "customer_id",
+              "id",
+              "order_id",
+              "status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "skewed_table",
+      "table_path": "/Users/rishabhkhanna/Downloads/lakehouse-monitor/data/skewed_table",
+      "checked_at": "2026-05-08 20:03:04",
+      "overall": "PASS",
+      "pass_count": 6,
+      "warn_count": 0,
+      "fail_count": 0,
+      "checks": [
+        {
+          "check_name": "Small Files Check",
+          "status": "PASS",
+          "metric_value": 4,
+          "threshold": 100,
+          "message": "4 parquet files found (avg 0.12 MB each)",
+          "recommendation": "",
+          "details": {
+            "file_count": 4,
+            "total_size_mb": 0.46,
+            "avg_file_size_mb": 0.12
+          }
+        },
+        {
+          "check_name": "Null Rate Check",
+          "status": "PASS",
+          "metric_value": 0.0,
+          "threshold": 0.3,
+          "message": "No nulls found",
+          "recommendation": "",
+          "details": {
+            "null_rates": {},
+            "total_rows": 40000
+          }
+        },
+        {
+          "check_name": "Freshness Check",
+          "status": "PASS",
+          "metric_value": 0.01,
+          "threshold": 48,
+          "message": "Last updated 0.0 hours ago (2026-05-08 20:02:30)",
+          "recommendation": "",
+          "details": {
+            "last_modified": "2026-05-08T20:02:30.522627",
+            "hours_since_update": 0.01
+          }
+        },
+        {
+          "check_name": "Row Count Check",
+          "status": "PASS",
+          "metric_value": 40000,
+          "threshold": 1000,
+          "message": "40,000 rows found (min: 1,000)",
+          "recommendation": "",
+          "details": {
+            "row_count": 40000
+          }
+        },
+        {
+          "check_name": "Partition Skew Check",
+          "status": "PASS",
+          "metric_value": 1.79,
+          "threshold": 10.0,
+          "message": "Skew ratio: 1.8x (largest: 'country=IN' at 424.0 KB, avg: 236.5 KB)",
+          "recommendation": "",
+          "details": {
+            "partition_sizes": {
+              "country=IN": "424.0 KB",
+              "country=US": "49.1 KB"
+            },
+            "skew_ratio": 1.79,
+            "largest_partition": "country=IN"
+          }
+        },
+        {
+          "check_name": "Schema Drift Check",
+          "status": "PASS",
+          "metric_value": 0,
+          "threshold": 0,
+          "message": "Schema baselined: ['country', 'created_at', 'id', 'revenue']",
+          "recommendation": "Set expected_columns to enable drift detection",
+          "details": {
+            "current_columns": [
+              "country",
+              "created_at",
+              "id",
+              "revenue"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "small_files_table",
+      "table_path": "/Users/rishabhkhanna/Downloads/lakehouse-monitor/data/small_files_table",
+      "checked_at": "2026-05-08 20:03:05",
+      "overall": "WARN",
+      "pass_count": 5,
+      "warn_count": 1,
+      "fail_count": 0,
+      "checks": [
+        {
+          "check_name": "Small Files Check",
+          "status": "WARN",
+          "metric_value": 80,
+          "threshold": 100,
+          "message": "80 parquet files found (avg 0.00 MB each)",
+          "recommendation": "Schedule compaction soon. 80 files detected. Consider running OPTIMIZE during off-peak hours.",
+          "details": {
+            "file_count": 80,
+            "total_size_mb": 0.36,
+            "avg_file_size_mb": 0.0
+          }
+        },
+        {
+          "check_name": "Null Rate Check",
+          "status": "PASS",
+          "metric_value": 0.0,
+          "threshold": 0.3,
+          "message": "No nulls found",
+          "recommendation": "",
+          "details": {
+            "null_rates": {},
+            "total_rows": 16000
+          }
+        },
+        {
+          "check_name": "Freshness Check",
+          "status": "PASS",
+          "metric_value": 0.01,
+          "threshold": 48,
+          "message": "Last updated 0.0 hours ago (2026-05-08 20:02:30)",
+          "recommendation": "",
+          "details": {
+            "last_modified": "2026-05-08T20:02:30.134572",
+            "hours_since_update": 0.01
+          }
+        },
+        {
+          "check_name": "Row Count Check",
+          "status": "PASS",
+          "metric_value": 16000,
+          "threshold": 1000,
+          "message": "16,000 rows found (min: 1,000)",
+          "recommendation": "",
+          "details": {
+            "row_count": 16000
+          }
+        },
+        {
+          "check_name": "Partition Skew Check",
+          "status": "PASS",
+          "metric_value": 1.0,
+          "threshold": 10.0,
+          "message": "Table is not partitioned or has single partition",
+          "recommendation": "",
+          "details": {}
+        },
+        {
+          "check_name": "Schema Drift Check",
+          "status": "PASS",
+          "metric_value": 0,
+          "threshold": 0,
+          "message": "Schema baselined: ['amount', 'batch_id', 'created_at', 'id', 'user_id']",
+          "recommendation": "Set expected_columns to enable drift detection",
+          "details": {
+            "current_columns": [
+              "amount",
+              "batch_id",
+              "created_at",
+              "id",
+              "user_id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "stale_table",
+      "table_path": "/Users/rishabhkhanna/Downloads/lakehouse-monitor/data/stale_table",
+      "checked_at": "2026-05-08 20:03:05",
+      "overall": "FAIL",
+      "pass_count": 5,
+      "warn_count": 0,
+      "fail_count": 1,
+      "checks": [
+        {
+          "check_name": "Small Files Check",
+          "status": "PASS",
+          "metric_value": 2,
+          "threshold": 100,
+          "message": "2 parquet files found (avg 0.07 MB each)",
+          "recommendation": "",
+          "details": {
+            "file_count": 2,
+            "total_size_mb": 0.14,
+            "avg_file_size_mb": 0.07
+          }
+        },
+        {
+          "check_name": "Null Rate Check",
+          "status": "PASS",
+          "metric_value": 0.0,
+          "threshold": 0.3,
+          "message": "No nulls found",
+          "recommendation": "",
+          "details": {
+            "null_rates": {},
+            "total_rows": 10000
+          }
+        },
+        {
+          "check_name": "Freshness Check",
+          "status": "FAIL",
+          "metric_value": 50.01,
+          "threshold": 48,
+          "message": "Last updated 50.0 hours ago (2026-05-06 18:02:30)",
+          "recommendation": "Table not updated in 50.0 hours (threshold: 48h). Check upstream Spark job / Airflow DAG for failures.",
+          "details": {
+            "last_modified": "2026-05-06T18:02:30.235663",
+            "hours_since_update": 50.01
+          }
+        },
+        {
+          "check_name": "Row Count Check",
+          "status": "PASS",
+          "metric_value": 10000,
+          "threshold": 1000,
+          "message": "10,000 rows found (min: 1,000)",
+          "recommendation": "",
+          "details": {
+            "row_count": 10000
+          }
+        },
+        {
+          "check_name": "Partition Skew Check",
+          "status": "PASS",
+          "metric_value": 1.0,
+          "threshold": 10.0,
+          "message": "Table is not partitioned or has single partition",
+          "recommendation": "",
+          "details": {}
+        },
+        {
+          "check_name": "Schema Drift Check",
+          "status": "PASS",
+          "metric_value": 0,
+          "threshold": 0,
+          "message": "Schema baselined: ['category', 'id', 'last_updated', 'product_id', 'sales']",
+          "recommendation": "Set expected_columns to enable drift detection",
+          "details": {
+            "current_columns": [
+              "category",
+              "id",
+              "last_updated",
+              "product_id",
+              "sales"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
